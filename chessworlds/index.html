@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chess without the board edge · firststef</title>
-<meta name="description" content="A design case study from ChessWorlds: what breaks when chess leaves its 8 by 8 board for an open world, and the deliberate redesigns that followed.">
+<meta name="description" content="A design case study from ChessWorlds: what breaks when chess leaves its 8 by 8 board for an open world, the deliberate redesigns that followed, and how Grandmaker teaches the piece designer.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -113,8 +113,29 @@
         <figcaption><b>The world between fights.</b> Recruiting is the strategy layer: four slots, five realms of candidates.</figcaption>
       </figure>
     </div>
-    <div class="cta" style="margin-top:34px;">
-      <a class="btn" href="https://firststef.itch.io/chessworlds" target="_blank" rel="noopener">Play it on itch.io</a>
+  </div>
+</section>
+
+<!-- 07 GRANDMAKER -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">07</span><h2>Grandmaker: teaching the piece designer</h2></div>
+    <div class="prose">
+      <p>The constructs run on programmable logic, so their realm needed a designer where a piece is assembled out of blocks: how it moves, what it does when it arrives, what it leaves behind. It became the most interesting system in the game and the hardest to walk up to. Opened cold it is a workshop with 147 blocks in it and no reason to care about any of them.</p>
+      <p><strong>ChessWorlds: Grandmaker</strong> is my answer to that problem, a spin off whose entire subject is learning that designer. You run a shop for custom chess pieces, and every customer is a lesson wearing a request.</p>
+      <ul>
+        <li><strong>Blocks arrive with a reason to want them.</strong> Nothing is unlocked in a menu. A job hands over the few blocks it needs, at the moment it needs them.</li>
+        <li><strong>Familiar shapes first.</strong> The opening five customers ask for a Rook, a Knight, a King, a Pawn and a Bishop, so the tool is learned on pieces the player already understands, one new idea each: jumping over pieces, a move that cannot capture, long range and what it costs.</li>
+        <li><strong>Then the requests open up.</strong> From the sixth job it is "make me something that jumps far", judged on what the finished piece does rather than on the shape I had in mind, so the player's own answer counts.</li>
+        <li><strong>Hard blocks wear a simpler face early.</strong> A beginner's first block shows a name and a description and nothing else. The full version appears when a job actually needs the rest of it.</li>
+        <li><strong>Guidance fades on a schedule.</strong> Full pointers for the first two jobs, lighter through the fifth, off after that unless the player asks for them back.</li>
+      </ul>
+      <p>A second track at the local chess club teaches authoring itself across nine lessons, from statuses and effects up to reading the board and control flow, each with an exercise and a demo board. A playtester found that you could finish every lesson without building a single thing, so the lessons now read what the player actually saved before they close.</p>
+      <p>The teaching matches are tuned by simulation rather than by feel, and several were re-cut on the numbers. The Knight's board lost a pawn because one bad trade ended the job, and the King commission moved to a five by five board after 120 measured games where the player never once got a shot at the target.</p>
+    </div>
+    <div class="cta" style="margin-top:30px;">
+      <a class="btn" href="https://firststef.itch.io/chessworlds-grandmaker" target="_blank" rel="noopener">Play Grandmaker</a>
+      <a class="btn sub" href="https://firststef.itch.io/chessworlds" target="_blank" rel="noopener">Play ChessWorlds</a>
       <a class="link" href="../index.html#chessworlds">Back to the overview</a>
     </div>
   </div>
