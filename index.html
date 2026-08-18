@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>firststef · game designer</title>
+<meta name="description" content="Game design portfolio of firststef. A co-op space game where the station is the weapon, a tactics game where each faction's philosophy is its mechanic, and a horror game where one number is both the health bar and the difficulty.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand"><b>first</b>stef</span>
+    <nav class="nav">
+      <a href="#space">Space game</a>
+      <a href="#chessworlds">ChessWorlds</a>
+      <a href="#until">Streamer UNTIL</a>
+      <a href="games.html">Games</a>
+      <a href="#approach">How I design</a>
+      <a href="#experience">Experience</a>
+      <a href="#resume">Résumé</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <span class="kicker">Game designer &amp; gameplay programmer</span>
+  <h1>I find the fun by <em>building the loop</em> and playing it.</h1>
+  <p class="lede">Pitch the core loop in writing, prototype the risky part, play it, and be honest about what is missing. The centerpiece here is a co-op space game in Unreal where I did exactly that: built the traversal systems, felt the fun was somewhere else, and re-pitched the whole loop around traps.</p>
+  <div class="cta">
+    <a class="btn" href="space/index.html">Read the trap design case study</a>
+    <a class="btn sub" href="games.html">All my games</a>
+  </div>
+</header>
+
+<!-- 01 SPACE GAME -->
+<section id="space">
+  <div class="wrap">
+    <div class="section-head"><span class="num">01</span><h2>Co-op space game</h2></div>
+    <div class="feature">
+      <div class="ft-body">
+        <span class="kicker">Unreal Engine 5 · C++ · in prototype</span>
+        <p class="ft-lead">Crewmates board a derelict station, and the station itself is the weapon.</p>
+        <p>The project started as a repair and salvage pitch, and the first build was zero gravity flight with a grappling hook. It worked, and it was not enough: traversal was the whole game, and there was nothing on the station worth traversing toward. So I re-pitched the core loop around traps. One player baits the monster, another arms the room, and the station modules do the killing.</p>
+        <p>The clip shows the playable slice: a monster that chases on sight, a vacuum trap that ejects it the instant it steps in, and greybox corridors built to make the bait run tense. The case study walks through the full design process, from the three candidate loops to the pivot and the prototype rules.</p>
+        <div class="pill-row">
+          <span class="pill"><b>3</b> candidate core loops</span>
+          <span class="pill"><b>Trap</b> centered loop, my pitch</span>
+          <span class="pill"><b>Chase</b> AI prototype</span>
+          <span class="pill"><b>20 m</b> reelable rope</span>
+        </div>
+        <a class="btn" href="space/index.html">Open the case study</a>
+      </div>
+      <div class="ft-media">
+        <figure class="video-figure">
+          <video controls preload="metadata" poster="assets/img/space/poster-lure.jpg" src="assets/video/space-trap-prototype.mp4" title="Trap prototype demo"></video>
+          <figcaption class="ft-note">The trap prototype, captured from the playable build. The monster takes the bait and gets ejected into space at the end.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 CHESSWORLDS -->
+<section id="chessworlds">
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>ChessWorlds</h2></div>
+    <div class="split">
+      <div class="media">
+        <img src="assets/img/chessworlds-shot1.png" alt="Chess Worlds, the King and the narrator">
+        <img src="assets/img/chessworlds-shot2.png" alt="Chess Worlds, in-game dialogue with an NPC">
+      </div>
+      <div class="body">
+        <div class="tag">Tactics · Godot · playable on itch.io</div>
+        <h3>Each faction's philosophy is its mechanic.</h3>
+        <p>Chess pieces come to life across four realms. Elves foresee, so their pieces reveal intent. Dwarves endure, so their pieces hold ground. Mermaids reshape the board itself, and constructs run on programmable logic. The design work was making every faction's belief system playable as a distinct ruleset on one shared board.</p>
+        <div class="cta">
+          <a class="btn" href="viewer.html?doc=docs/chessworlds-ndd.pdf&amp;title=ChessWorlds">Read the design document</a>
+          <a class="link" href="https://firststef.itch.io/chessworlds" target="_blank" rel="noopener">Play it</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 STREAMER UNTIL -->
+<section id="until">
+  <div class="wrap">
+    <div class="section-head"><span class="num">03</span><h2>Streamer UNTIL</h2></div>
+    <div class="feature">
+      <div class="ft-body">
+        <span class="kicker">Unity · March 2026 · shipped jam game</span>
+        <p class="ft-lead">One number is the health bar and the difficulty setting at the same time.</p>
+        <p>A horror game about a streamer exploring an abandoned building. Viewership keeps you alive, and at zero the stream ends. The same number scales how hard the monster hunts you, so the audience you build to survive is what gets you found. One value doing both jobs means every risk the player takes has a price and a payout on the same meter.</p>
+        <p>On a four person team I designed and built the audience simulation, the node tool the team authored content in, and the dare system that turns the environment into objectives.</p>
+        <div class="pill-row">
+          <span class="pill"><b>1</b> number, two jobs</span>
+          <span class="pill"><b>5</b> viewer traits</span>
+          <span class="pill"><b>15</b> node types</span>
+        </div>
+        <a class="btn" href="https://joostvb.itch.io/streamer-until" target="_blank" rel="noopener">Play it on itch.io</a>
+      </div>
+      <div class="ft-media">
+        <img src="assets/img/until/chatgraph-overview.png" alt="The node graph that drives the audience simulation, organised into framed zones">
+        <p class="ft-note">The graph that drives the audience. Each frame is a zone of the game.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 HOW I DESIGN -->
+<section id="approach">
+  <div class="wrap">
+    <div class="section-head"><span class="num">04</span><h2>How I design</h2></div>
+    <div class="grid cols-3">
+
+      <article class="panel">
+        <div class="tag">Pitch</div>
+        <h3>The loop goes on paper first</h3>
+        <p>Candidate core loops get written down and compared before anything is built. The space game started as three one-paragraph pitches: repair, containment, salvage. The written version is what the team can argue with.</p>
+      </article>
+
+      <article class="panel">
+        <div class="tag">Prototype</div>
+        <h3>Build the risky part, not the game</h3>
+        <p>Each mechanic gets its own gym level and the smallest slice that can prove or kill it. The grappling hook, the trap, and the monster each earned or lost their place in a greybox room, not in a document.</p>
+      </article>
+
+      <article class="panel">
+        <div class="tag">Honesty</div>
+        <h3>Fun is the acceptance test</h3>
+        <p>Zero gravity plus a grappling hook played fine and led nowhere: pure traversal with no reason to be anywhere. Calling that out in writing is what made room for the trap loop that replaced it.</p>
+      </article>
+
+      <article class="panel">
+        <div class="tag">Scope</div>
+        <h3>Cuts are decisions, not losses</h3>
+        <p>The pivot note in the project doc says exactly what to forget and what to build next, in five numbered points. Six weeks of traversal work went on the shelf because the loop asked for something else.</p>
+      </article>
+
+      <article class="panel">
+        <div class="tag">Numbers</div>
+        <h3>Tuning values are design statements</h3>
+        <p>The monster hits for 25 of 100 hp and then roots in place, which is an escape window written as two numbers. A 20 meter rope with a 1 meter minimum is a statement about how close the player must get.</p>
+      </article>
+
+      <article class="panel">
+        <div class="tag">Pipeline</div>
+        <h3>Production tools are home ground</h3>
+        <p>This project runs on Perforce with the engine in the depot. I work daily in Unreal C++, and I have shipped through the Perforce and Jira pipeline at AAA scale.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 05 EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head"><span class="num">05</span><h2>Experience</h2></div>
+    <div class="prose">
+      <p><strong>Assassin's Creed Shadows, Ubisoft.</strong> I worked as an engineer on a shipped AAA production: a codebase shared by hundreds of people, Perforce for code and data, Jira for planning and tracking. That is where I learned what it takes for a design to survive contact with a real pipeline, and it is the standard I hold my own projects to.</p>
+      <p>The rest of this site is the design work: the systems I pitched, prototyped, and tuned myself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 RÉSUMÉ -->
+<section id="resume">
+  <div class="wrap">
+    <div class="section-head"><span class="num">06</span><h2>Résumé</h2></div>
+    <div class="split">
+      <div class="media resume-media">
+        <a class="doc-thumb" href="viewer.html?doc=docs/resume.pdf&amp;title=R%C3%A9sum%C3%A9">
+          <img src="docs/thumbs/resume.png" alt="Résumé, first page">
+        </a>
+      </div>
+      <div class="body">
+        <h3>Game designer and gameplay programmer.</h3>
+        <p>Seven years of engineering, a shipped title at Ubisoft, and the systems design work on this site.</p>
+        <div class="cta">
+          <a class="btn" href="viewer.html?doc=docs/resume.pdf&amp;title=R%C3%A9sum%C3%A9">View résumé</a>
+          <a class="link" href="docs/resume.pdf" download>Download PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="kicker">Let's build</span>
+    <h2>A core loop is a claim you can test. I would rather test it than defend it.</h2>
+    <p>If you need a designer who builds the prototype that settles the argument, reach out.</p>
+    <div class="cta">
+      <a href="https://firststef.itch.io" target="_blank" rel="noopener">itch.io</a>
+      <a href="https://github.com/firststef" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:stefanpetrovici2006@gmail.com">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  firststef, game designer and gameplay programmer.
+</footer>
+
+<script src="assets/lightbox.js"></script>
+</body>
+</html>

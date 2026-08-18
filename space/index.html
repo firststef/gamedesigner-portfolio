@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The trap pivot · firststef</title>
+<meta name="description" content="A design case study from a co-op space game in Unreal: how the core loop moved from repair and salvage to traps, from written pitch to playable prototype.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><b>first</b>stef</a>
+    <nav class="nav">
+      <a href="../index.html#space">Space game</a>
+      <a href="../index.html#chessworlds">ChessWorlds</a>
+      <a href="../index.html#until">Streamer UNTIL</a>
+      <a href="../games.html">Games</a>
+      <a href="../index.html">All work</a>
+    </nav>
+  </div>
+</div>
+
+<header class="case-hero wrap">
+  <span class="kicker">Design case study · co-op space game</span>
+  <h1>The trap pivot.</h1>
+  <p class="lede">A co-op game about crewmates on a derelict space station. This is the story of its core loop: the version I built first, the moment I admitted it was not fun, and the pitch that replaced it. It is the clearest record I have of how I work as a designer.</p>
+  <p class="team">Unreal Engine 5.6 · Perforce, engine in the depot · October to December 2025 · prototype</p>
+</header>
+
+<section style="padding-top:38px;">
+  <div class="wrap">
+    <figure class="video-figure">
+      <video controls preload="metadata" poster="../assets/img/space/poster-lure.jpg" src="../assets/video/space-trap-prototype.mp4" title="Trap prototype demo"></video>
+      <figcaption>The prototype, captured the night it first worked. The monster chases on sight and follows the bait into the chamber. At the end the monster is ejected into space (a bit too fast haha, not really visible but for a couple of frames). The green grid is the trap volume's debug visual, and the clip ends on the editor view of the same room.</figcaption>
+    </figure>
+    <div class="facts">
+      <div class="fact"><b>3</b><span>candidate core loops in the written pitch</span></div>
+      <div class="fact"><b>5</b><span>numbered mechanics in the prototype spec</span></div>
+      <div class="fact"><b>~48 h</b><span>from the pivot note to the recorded demo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 THE PITCH -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">01</span><h2>The pitch on paper</h2></div>
+    <div class="prose">
+      <p>The project doc starts with three candidate loops for a crew boarding a broken station: repair it, contain or destroy the alien life on it, or strip it for salvage. The idea I liked most was that the station's modules should have a real before and after. The gravity module means zero G until you fix it. The oxygen module means a depleting timer until you fix it.</p>
+      <p>The same modules could also be weapons. Flip gravity to slam a creature into a wall. Vent a chamber to throw it into space. We merged the three loops into one pitch: a looter extraction game where some areas stay locked until repaired, enemies can be killed or trapped with the station itself, and you extract on a timer.</p>
+      <p>Writing the loops down as competing paragraphs is the part I would keep from this phase. A written pitch is something a team can argue with, and later it is something you can be honestly wrong against.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 THE ROPE CAME FIRST -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>The systems I built first: zero G and the rope</h2></div>
+    <div class="prose">
+      <p>Before the pivot, I spent about six weeks building the traversal that the repair pitch implied. The pawn is pure physics: a capsule with gravity off, thruster input in local space, mouse look that rotates the body itself rather than the camera, a roll modifier for full six degree control, and a dash that only fires if raycasts find a surface within a meter to kick off from. Continuous collision detection is on, because a grapple can sling the capsule fast enough to pass through a wall between two frames.</p>
+      <p>The grappling hook is where the design lives in the numbers. It is a three state machine: launch a line trace up to 50 meters, yank hard toward the anchor for one second, then hang attached. From there the rope reels in and out 50 centimeters per scroll notch, between a 1 meter minimum and a 20 meter maximum. Reeling by increments was the point. In zero G a rope you shorten click by click feels like pulling yourself hand over hand, and the minimum distance forces you to arrive at a wall with decisions left to make.</p>
+      <p>The rope is not a physics constraint. Engine constraints get unstable with a light body at high speed, so the rope is a damped spring I wrote myself: when the player passes the rope's length, a corrective force pulls back proportionally to the overshoot and the outward velocity gets cancelled, so there is no bounce. The visible rope is three cable components doing theater on top of that: a taut one for tension, a slack one for sag, and a purely cosmetic spool trailing behind whose length always equals the unreeled remainder, so the rope reads as one fixed length running through your hands.</p>
+      <p>Grappling a loose physics object flips the relationship: the object comes to you, and the initial yank is disabled so a small crate does not fling the player across the room. Small rule, big difference in how trustworthy the hook feels.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 THE PROBLEM -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">03</span><h2>The problem I could not ignore</h2></div>
+    <div class="prose">
+      <p class="lead-q">Zero G plus a grappling hook gave us traversal, and traversal was all it gave us.</p>
+      <p>The systems worked. Flying felt good, reeling felt good, and every level design conversation still ended in the same place: a parkour course. Move from here to there, with style. And the only goal underneath it was repairing the ship, which is a chore dressed as a fantasy. I could not see the fun, and I said so to the team.</p>
+      <p>That sentence was the actual design work of this phase. The systems were mine, the six weeks were mine, and the correct call was that the loop they served was not worth the game.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 THE PIVOT -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">04</span><h2>The pivot: traps as the core loop</h2></div>
+    <div class="prose">
+      <p>The replacement came from the fiction we were already borrowing. In space horror, the iconic thing crews do is not fight the creature, it is trap it. Alien, The Thing, Screamers. Bait it, cut it off, vent it. So I re-pitched the core loop around traps and talked it through with a teammate before bringing it to the group. Four reasons made it stick:</p>
+      <ul>
+        <li><strong>It splits the players.</strong> One player baits the monster, another arms the room. Co-op tension comes from the roles themselves instead of from shared chores.</li>
+        <li><strong>It gives the ship a purpose.</strong> Until then the only thing to do aboard was repair. Traps turn every corridor, door, and module into a tactical question.</li>
+        <li><strong>It earns the monster.</strong> A trap loop needs a creature worth trapping, which made the AI work real design work instead of set dressing.</li>
+        <li><strong>It protects the fear curve.</strong> In games like R.E.P.O, high level players stop being scared because they can simply kill everything. If power comes from traps instead of stats, the monster stays lethal in the open and the players stay clever, not overpowered.</li>
+      </ul>
+      <p>The vacuum idea also got sharper on the way: instead of an oxygen module that suffocates, a vacuum module that physically throws the creature out of the ship, ragdolling. Same system slot, much better image on screen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 THE PROTOTYPE -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">05</span><h2>Two days to a playable answer</h2></div>
+    <div class="prose">
+      <p>The new direction went into the project doc as five numbered lines. That spec is short enough to quote in full:</p>
+    </div>
+    <div class="steps" style="max-width:66ch;margin-top:20px;">
+      <div class="step"><span class="n">1</span><div><h4>An enemy that chases on sight</h4><p>See the player, hunt the player. No patrol scripting yet, just the one behavior that creates fear.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h4>A rope the player can place</h4><p>The enemy stumbles on it and enters a Staggered state for a few seconds. The traversal rope came back as a trap.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h4>Doors on wall terminals</h4><p>Open and close from a button, so routing the monster is a player skill.</p></div></div>
+      <div class="step"><span class="n">4</span><div><h4>A vacuum button for the next chamber</h4><p>The payoff. Bait it in, seal it, vent it.</p></div></div>
+      <div class="step"><span class="n">5</span><div><h4>A hit costs 25 of 100 hp, then the enemy roots</h4><p>Getting caught hurts but freezes the monster for a few seconds. The escape window is written as two numbers.</p></div></div>
+    </div>
+    <div class="prose" style="margin-top:26px;">
+      <p>Then I built it, fast and dirty on purpose. The plan said C++ only, and for the spike I broke my own rule and built the enemy and its AI controller in Blueprint, because the question was about the loop, not the architecture. The first version went together and got thrown away the same evening. The second got a proper monster: an imported rigged mesh whose automatic ragdoll setup failed, so the physics asset was authored by hand. I blocked out a test room from our greybox kit, baked a navmesh, and ran play sessions back to back for an hour, tuning until the chase read clearly.</p>
+      <p>At half past four in the morning it worked end to end: the monster spots you, you run the corridor, it follows you into the chamber, and the vacuum ejects it into space. It happens a bit too fast, only a couple of frames in the clip. I recorded the demo, posted it to the team with the reasoning written out, and asked what they thought. The build itself was a spike and was never meant to be submitted. The demo and the decision were the deliverables.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 STILLS -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">06</span><h2>From the prototype</h2></div>
+    <div class="shots">
+      <figure>
+        <img src="../assets/img/space/corridor-pickups.jpg" alt="A dark greybox corridor with glowing pickups and the trap chamber far ahead">
+        <figcaption><b>The bait run.</b> Corridors kept dark and narrow so the player hears and glimpses the monster before seeing it. The glowing cubes mark the route toward the chamber.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/space/monster-caught.jpg" alt="The monster inside the green trap volume, up close">
+        <figcaption><b>Inside the chamber.</b> The monster in the vacuum zone, right before it gets ejected into space. The mesh is a placeholder with exactly the glowing eyes the corridor needed.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/space/trap-volume.jpg" alt="The vacuum trap volume visualized as a green grid, open to space above">
+        <figcaption><b>The trap volume.</b> The green grid is the vacuum zone's debug visual. The room is roofless on purpose: the creature has somewhere to go.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 07 OPEN QUESTIONS -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">07</span><h2>What is still open</h2></div>
+    <div class="grid cols-2">
+      <article class="panel limit">
+        <div class="tag">Open</div>
+        <h3>The bait needs verbs</h3>
+        <p>Right now the luring player's whole kit is running. Noise, throwables, or the flashlight as an attractor are the next candidates, and each changes how brave the bait has to be.</p>
+      </article>
+      <article class="panel limit">
+        <div class="tag">Open</div>
+        <h3>The trap economy</h3>
+        <p>Arming should cost something: time, charges, or ship power. Without a cost, the optimal play is to trap every doorway and the fear goes away again.</p>
+      </article>
+      <article class="panel limit">
+        <div class="tag">Open</div>
+        <h3>The monster's senses</h3>
+        <p>Sight-only chase is readable but shallow. Hearing gives the bait player a language of footsteps and thrown objects, and it is the obvious next step for the AI.</p>
+      </article>
+      <article class="panel limit">
+        <div class="tag">Open</div>
+        <h3>Roles over the network</h3>
+        <p>The prototype runs local splitscreen. The bait and trapper split only becomes real once two players can do it from separate screens, and none of the systems are replicated yet.</p>
+      </article>
+    </div>
+    <div class="cta" style="margin-top:34px;">
+      <a class="btn" href="../index.html#space">Back to the overview</a>
+      <a class="link" href="../games.html">See my other games</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  firststef, game designer and gameplay programmer.
+</footer>
+
+<script src="../assets/lightbox.js"></script>
+</body>
+</html>
