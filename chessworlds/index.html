@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess without the board edge · firststef</title>
+<meta name="description" content="A design case study from ChessWorlds: what breaks when chess leaves its 8 by 8 board for an open world, and the deliberate redesigns that followed.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><b>first</b>stef</a>
+    <nav class="nav">
+      <a href="../index.html#space">Space game</a>
+      <a href="../index.html#until">Streamer UNTIL</a>
+      <a href="../index.html#chessworlds">ChessWorlds</a>
+      <a href="../games.html">Games</a>
+      <a href="../index.html">All work</a>
+    </nav>
+  </div>
+</div>
+
+<header class="case-hero wrap">
+  <span class="kicker">Design case study · ChessWorlds</span>
+  <h1>Chess without the board edge.</h1>
+  <p class="lede">I wanted an open-world game where chess pieces live, travel, and fight. The moment the board stopped being 8 by 8, most of chess stopped working. This page is the chain of redesigns that followed, and why each one was deliberate.</p>
+  <p class="team">Godot · solo project · playable on itch.io · in development</p>
+</header>
+
+<section style="padding-top:38px;">
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><b>4</b><span>directions every piece can call forward</span></div>
+      <div class="fact"><b>4</b><span>pieces in the party, a hard cap</span></div>
+      <div class="fact"><b>All</b><span>of your pieces act each turn, not one</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 INTENT -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">01</span><h2>The intent</h2></div>
+    <div class="prose">
+      <p>ChessWorlds is a tactics game where the pieces are the people. A human king loses his kingdom in a single night and travels across four realms recruiting allies against the demons. The world itself runs on chess logic: it is tiled, pieces are bound by movesets, and every action happens by moving to a square. No spells from menus, no two-step abilities. If it cannot be expressed as a move on tiles, it does not exist.</p>
+      <p>That constraint is the game's identity, and it is also what made the open world hard. Chess rules are not general-purpose tactics rules. They are perfectly tuned to one arena: a bounded 8 by 8 board, two full armies, two players who each move once. Take away the arena and the rules start contradicting the game around them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 FOUR FORWARDS -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>Four directions of forward</h2></div>
+    <div class="prose">
+      <p class="lead-q">A pawn only knows one direction, and an open world does not have one.</p>
+      <p>On a chessboard, "forward" means toward the opponent's back rank. In an open world there is no back rank: an ambush can come from behind, a fight can start with enemies on three sides, and the party arrives at battles from any angle. A classic pawn facing the wrong way would simply be broken.</p>
+      <p>So the pieces were redesigned to work in four directions. The pawn advances in any of the four cardinal directions, and the same principle runs through the whole set: every piece's moveset is defined relative to where it wants to go, not to a fixed enemy side. The pieces keep their chess identity, the pawn is still the modest one-step soldier, but their geometry now belongs to a world instead of a board.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 WINNING -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">03</span><h2>Winning had to mean something else</h2></div>
+    <div class="prose">
+      <p>Checkmate is a win condition built from the board's own walls: it is about running out of squares. Without the fixed board and the full army, mate stops being a meaningful goal, so the winning conditions had to change with the arena.</p>
+      <p>Battles in ChessWorlds resolve around the fight itself and around the one piece that carries the run: the king. He is the player's avatar in the world and the anchor in combat. If he falls, the run ends. Captured pieces, in this world's fiction, do not die. Losing a fight costs you the battle and the king, not a permanent graveyard of allies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 PARTY OF FOUR -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">04</span><h2>A party of four, on purpose</h2></div>
+    <div class="prose">
+      <p>Chess fields sixteen pieces a side, and a full chess game takes as long as it takes, because it is the whole evening. An open world inverts that: battles are frequent, they happen between exploration beats, and each one has to end before it wears out its welcome. Sixteen-piece fights at open-world frequency would make the game a slog.</p>
+      <p>The party caps at four. That number does two jobs. It keeps match length in proportion to the pacing of an open world, and it makes recruitment the strategy layer: with four slots and five realms of candidates, every piece you bring is a build decision, and synergy between realms is worth theory-crafting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 EVERY PIECE MOVES -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">05</span><h2>Every piece moves, every turn</h2></div>
+    <div class="prose">
+      <p>The most deliberate break from chess: on your turn, all of your pieces act, not one. Chess's one-move-per-turn rhythm is right for a duel of full armies, where the single move is the whole decision. With four pieces in a living world it reads as paralysis, three of your fighters standing frozen while one walks.</p>
+      <p>Moving the whole party each turn makes a fight feel like commanding a squad instead of dissecting a position. It is more dynamic, mistakes compound faster, and formations actually exist because the whole formation moves. The cost is that the classic chess tempo game disappears, and that trade was made with eyes open: this is a tactics game wearing chess pieces, not chess wearing a fantasy skin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 FACTIONS -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">06</span><h2>Factions as rulesets</h2></div>
+    <div class="prose">
+      <p>The realms exist so the redesigned system has something to say. Each faction's philosophy is playable: elven pieces see ahead, dwarven pieces hold and endure, mermaid pieces reshape the tiles themselves, construct pieces run on programmable logic. The design work is keeping every one of those ideas expressible as moves on tiles, per the world's one law.</p>
+    </div>
+    <div class="shots" style="margin-top:26px;">
+      <figure>
+        <img src="../assets/img/chessworlds-shot1.png" alt="Chess Worlds, the King outside the fallen capital with the narrator">
+        <figcaption><b>The run's anchor.</b> The king in the world. Battles start where he stands.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/chessworlds-shot2.png" alt="Chess Worlds, dialogue with a watchtower guardian">
+        <figcaption><b>The world between fights.</b> Recruiting is the strategy layer: four slots, five realms of candidates.</figcaption>
+      </figure>
+    </div>
+    <div class="cta" style="margin-top:34px;">
+      <a class="btn" href="https://firststef.itch.io/chessworlds" target="_blank" rel="noopener">Play it on itch.io</a>
+      <a class="btn sub" href="../viewer.html?doc=docs/chessworlds-ndd.pdf&amp;title=ChessWorlds">Read the design document</a>
+      <a class="link" href="../index.html#chessworlds">Back to the overview</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  firststef, game designer and gameplay programmer.
+</footer>
+
+<script src="../assets/lightbox.js"></script>
+</body>
+</html>

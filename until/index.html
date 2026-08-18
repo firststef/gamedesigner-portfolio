@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The chat is the game · firststef</title>
+<meta name="description" content="A design case study from Streamer UNTIL: how the chat became the quest giver, the viewer count became the health bar and the difficulty dial, and the crowd became a simulation.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><b>first</b>stef</a>
+    <nav class="nav">
+      <a href="../index.html#space">Space game</a>
+      <a href="../index.html#until">Streamer UNTIL</a>
+      <a href="../index.html#chessworlds">ChessWorlds</a>
+      <a href="../games.html">Games</a>
+      <a href="../index.html">All work</a>
+    </nav>
+  </div>
+</div>
+
+<header class="case-hero wrap">
+  <span class="kicker">Design case study · Streamer UNTIL</span>
+  <h1>The chat is the game.</h1>
+  <p class="lede">A horror game about a small streamer exploring an abandoned place. I designed the chat: the dares, the viewer count, and the simulated crowd behind them. This page is how those ideas came about, and why each one is shaped the way it is.</p>
+  <p class="team">Unity · four person team · chat system, dares, and viewer count design: mine · shipped as a jam game, still in development</p>
+</header>
+
+<section style="padding-top:38px;">
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><b>2</b><span>fail states: caught by the monster, or dropped to zero viewers</span></div>
+      <div class="fact"><b>5</b><span>personality traits in the simulated crowd</span></div>
+      <div class="fact"><b>4</b><span>dare tiers, from "check that room" to the point of no return</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 THEME -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">01</span><h2>The theme picked the mechanics</h2></div>
+    <div class="prose">
+      <p class="lead-q">Being a streamer is scary because your only real choice is to do what the viewers want, sometimes at your own expense.</p>
+      <p>That sentence was my starting point, and one more sat next to it: the scariest monster in this society is attention, because the player, the viewers, and the monster all feed on it. Everything in the chat design is a consequence of taking those two ideas seriously as systems instead of leaving them as flavor.</p>
+      <p>If attention is the monster, then the audience cannot be a decoration in the corner of the screen. It has to be the thing that keeps you alive, the thing that pushes you into danger, and the thing you slowly stop trusting. So the chat had to be three roles at once: companion, quest giver, and antagonist.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ONE NUMBER -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>One number, two jobs</h2></div>
+    <div class="prose">
+      <p>The viewer count is the whole economy of the game in a single integer. It is the health bar: viewers drift away when nothing happens, and at zero the stream ends, which is the game over. And it is the difficulty dial: the monster's aggression scales with the same number, so a hyped stream is a hunted streamer.</p>
+      <p>I wanted the pressure to be structural rather than scripted, and gluing both jobs to one value does that by itself:</p>
+      <ul>
+        <li><strong>Hiding is social death.</strong> Play it safe, the audience gets bored, the number bleeds out, the run ends without a single scare.</li>
+        <li><strong>Performing is physical danger.</strong> Do the dare, spike the number, and the thing in the dark knows exactly where the signal is coming from.</li>
+      </ul>
+      <p>There is no corner of that space where the player is comfortable, which is the point. The dilemma is not written in any script. It falls out of the arithmetic.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 DARES -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">03</span><h2>Dares: a quest system wearing a chat costume</h2></div>
+    <div class="prose">
+      <p>The dares came from a practical problem. A horror walking sim needs objectives, but a quest log with markers would kill the fiction of a livestream dead. Then the fiction itself handed me the answer: real chat already tells streamers what to do. Nobody questions why the audience is giving orders. So the quest system could hide inside the chat, in plain sight.</p>
+      <p>A dare is a highlighted message with a countdown. Complete it and the viewer count spikes. Ignore it and the number drains while the chat turns on you. The design rules underneath are strict:</p>
+      <ul>
+        <li><strong>The dare points at the only way forward.</strong> The game is linear, but the player is never told "do this to proceed." The dare just happens to aim at the next threshold, so the player feels daring instead of guided.</li>
+        <li><strong>Dares escalate in tiers.</strong> From harmless exploration, to interactions that reveal story, to actions that trigger the horror, to the point of no return. The audience asks for a little more each time, which is the theme working as pacing.</li>
+        <li><strong>Scarcity keeps them heavy.</strong> At most two dares can run at once and a new one cannot start within thirty seconds of the last. A dare that fails costs viewers, then re-arms after a cooldown, so refusing has a price but never a dead end.</li>
+        <li><strong>Story-critical dares retry until done.</strong> The optional ones are allowed to truly fail, so the pressure feels real where it can afford to be.</li>
+      </ul>
+      <p>I also wrote a full story quest against these systems: Dead Air, where a zone cuts the phone signal, the chat goes silent while it keeps draining, and the safe play of hiding becomes the losing play. It lives in my narrative portfolio as a production-ready quest document: <a href="https://firststef.github.io/narrative-portfolio/viewer.html?doc=docs/dead-air-quest.pdf&amp;title=Dead%20Air" target="_blank" rel="noopener">read Dead Air</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 THE CROWD -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">04</span><h2>A crowd, not a text feed</h2></div>
+    <div class="prose">
+      <p>The first draft of any fake chat is a list of strings on a timer, and it reads exactly like one. The fix was to simulate people instead of messages. Every viewer carries five traits: bravery, humor, trolling, helpfulness, fearfulness. When the game wants to say something, it declares an intent, a reaction, a piece of advice, a dare, and the system picks a viewer whose personality makes that line plausible. Cowards panic, trolls heckle, the helpful one tells you where to look.</p>
+      <p>Around that core, the details that make a crowd read as alive:</p>
+      <ul>
+        <li><strong>Regulars and strangers.</strong> A stable set of VIP names sticks around all stream, transient viewers churn through. You start recognizing people, which matters later when the chat stops feeling like people.</li>
+        <li><strong>Cooldowns per viewer.</strong> The same name does not speak twice in a row. Two minutes of silence per viewer keeps anyone from becoming a spam bot.</li>
+        <li><strong>Bickering.</strong> Two viewers argue with each other, mild or intense. An audience that talks to itself instead of only at you is what sells the room.</li>
+        <li><strong>Floods for panic.</strong> When the monster starts moving, the chat floods with staggered one-liners a fraction of a second apart. The pacing of the messages is the jump scare.</li>
+        <li><strong>The chat only knows what the camera knows.</strong> A hard authoring rule: viewers react to what is on screen and on mic, never to what is behind the player or around a corner. The one time chat knows too much, it has to be on purpose, because that is the horror turning on.</li>
+      </ul>
+    </div>
+    <figure class="doc-figure">
+      <img src="../assets/img/until/chatgraph-detail.png" alt="A close view of chat nodes: triggers, message pools, and a dare with success and fail branches">
+      <figcaption>Inside the graph: a trigger starts a chain, a message pool picks a plausible viewer, a dare branches on success or timeout.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 05 TUNING -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">05</span><h2>Making the number feel alive</h2></div>
+    <div class="prose">
+      <p>A counter that only moves when scripts push it feels like a scoreboard. The viewer count is built like a simulation so the player watches it the way a streamer actually would:</p>
+      <ul>
+        <li><strong>It decays on its own.</strong> A slow baseline drain models an audience that leaves when bored. Doing nothing is a decision the number punishes.</li>
+        <li><strong>It wobbles.</strong> Noise makes it fluctuate a few viewers up and down at all times, so it never sits still and never looks authored.</li>
+        <li><strong>Spikes roll in.</strong> Events add viewers gradually rather than snapping, the way a clip going around brings people in waves, and the gain decays back toward the baseline.</li>
+        <li><strong>The early game is protected.</strong> Until the stream has peaked past a threshold, the player cannot die to the meter, and the displayed count keeps a floor so the opening minutes read as a small stream finding its feet instead of a countdown.</li>
+        <li><strong>Danger is telegraphed.</strong> Below a threshold the number turns into a warning: the screen tint ramps with how close to zero you are, so the player feels the audience leaving before they can articulate it.</li>
+      </ul>
+      <p>Late in the game the same number becomes a horror element: it climbs into the tens of thousands, far past what a small streamer could ever draw, and the player realizes something else entirely is watching. The health bar becomes the threat. That reversal only lands because the number behaved credibly for the whole first half.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 THE TOOL -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">06</span><h2>The tool that made it authorable</h2></div>
+    <div class="prose">
+      <p>None of this works if only a programmer can write the audience. I built the chat as a node graph: triggers fire when the player looks at something, walks somewhere, uses an object, or idles too long, and the graph decides what the crowd does with that. One-shot gates, cooldowns, counters, flags and conditions, message pools, bickering, dares, viewer count effects, floods. The whole game's audience is one canvas the team can read, and the writing lives in nodes instead of code.</p>
+      <p>The rule I held to: anything a designer tunes is a field on a node, not a constant in a script. Dare time limits, spike sizes, flood pacing, retry behavior. A debug panel triggers any flow on demand, forces dare successes, and fakes viewer spikes, so testing a chat beat does not require playing the game perfectly for ten minutes first.</p>
+    </div>
+    <figure class="doc-figure">
+      <img src="../assets/img/until/chatgraph-overview.png" alt="The full chat graph, organised into framed zones of the game">
+      <figcaption>The whole audience on one canvas. Each frame is a zone of the game, authored beat by beat.</figcaption>
+    </figure>
+    <div class="cta" style="margin-top:34px;">
+      <a class="btn" href="https://joostvb.itch.io/streamer-until" target="_blank" rel="noopener">Play the jam version</a>
+      <a class="link" href="../index.html#until">Back to the overview</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  firststef, game designer and gameplay programmer.
+</footer>
+
+<script src="../assets/lightbox.js"></script>
+</body>
+</html>

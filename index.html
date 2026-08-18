@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>firststef · game designer</title>
-<meta name="description" content="Game design portfolio of firststef. A co-op space game where the station is the weapon, a tactics game where each faction's philosophy is its mechanic, and a horror game where one number is both the health bar and the difficulty.">
+<meta name="description" content="Game design portfolio of firststef. A co-op space game where the station is the weapon, a horror game whose chat is the quest giver, and a chess tactics game rebuilt for an open world.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -15,8 +15,8 @@
     <span class="brand"><b>first</b>stef</span>
     <nav class="nav">
       <a href="#space">Space game</a>
-      <a href="#chessworlds">ChessWorlds</a>
       <a href="#until">Streamer UNTIL</a>
+      <a href="#chessworlds">ChessWorlds</a>
       <a href="games.html">Games</a>
       <a href="#approach">How I design</a>
       <a href="#experience">Experience</a>
@@ -28,10 +28,11 @@
 
 <header class="hero wrap">
   <span class="kicker">Game designer &amp; gameplay programmer</span>
-  <h1>I find the fun by <em>building the loop</em> and playing it.</h1>
-  <p class="lede">Pitch the core loop in writing, prototype the risky part, play it, and be honest about what is missing. The centerpiece here is a co-op space game in Unreal where I did exactly that: built the traversal systems, felt the fun was somewhere else, and re-pitched the whole loop around traps.</p>
+  <h1>I blend <em>new mechanics</em> into game flow and the fun factor.</h1>
+  <p class="lede">An idea only counts once it plays well. I pitch the core loop in writing, prototype the risky part, and tune it until the new thing feels like it always belonged. Three projects below show that process: a space game re-pitched around traps, a horror game whose chat is the quest giver, and a chess game rebuilt for an open world.</p>
   <div class="cta">
-    <a class="btn" href="space/index.html">Read the trap design case study</a>
+    <a class="btn" href="space/index.html">The trap design case study</a>
+    <a class="btn sub" href="until/index.html">The chat design case study</a>
     <a class="btn sub" href="games.html">All my games</a>
   </div>
 </header>
@@ -64,10 +65,35 @@
   </div>
 </section>
 
-<!-- 02 CHESSWORLDS -->
+<!-- 02 STREAMER UNTIL -->
+<section id="until">
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>Streamer UNTIL</h2></div>
+    <div class="feature">
+      <div class="ft-body">
+        <span class="kicker">Unity · March 2026 · shipped jam game, in development</span>
+        <p class="ft-lead">A horror game where the chat is the quest giver and one number is both the health bar and the difficulty.</p>
+        <p>You are a small streamer exploring an abandoned place. The audience dares you to do things, and viewership is your life: at zero the stream ends. The same number sets how aggressive the monster is, so the crowd you entertain to survive is exactly what gets you hunted. Hiding is social death, performing is physical danger, and the player lives between the two.</p>
+        <p>I designed the chat system: the dares, the viewer count behavior, the simulated crowd with personalities, and the node tool the team authors it all in.</p>
+        <div class="pill-row">
+          <span class="pill"><b>1</b> number, two jobs</span>
+          <span class="pill"><b>Dares</b> as the quest system</span>
+          <span class="pill"><b>5</b> viewer personality traits</span>
+        </div>
+        <a class="btn" href="until/index.html">Open the case study</a>
+      </div>
+      <div class="ft-media">
+        <img src="assets/img/until/chatgraph-overview.png" alt="The node graph that drives the audience simulation, organised into framed zones">
+        <p class="ft-note">The graph that drives the audience. Each frame is a zone of the game.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 CHESSWORLDS -->
 <section id="chessworlds">
   <div class="wrap">
-    <div class="section-head"><span class="num">02</span><h2>ChessWorlds</h2></div>
+    <div class="section-head"><span class="num">03</span><h2>ChessWorlds</h2></div>
     <div class="split">
       <div class="media">
         <img src="assets/img/chessworlds-shot1.png" alt="Chess Worlds, the King and the narrator">
@@ -75,37 +101,12 @@
       </div>
       <div class="body">
         <div class="tag">Tactics · Godot · playable on itch.io</div>
-        <h3>Each faction's philosophy is its mechanic.</h3>
-        <p>Chess pieces come to life across four realms. Elves foresee, so their pieces reveal intent. Dwarves endure, so their pieces hold ground. Mermaids reshape the board itself, and constructs run on programmable logic. The design work was making every faction's belief system playable as a distinct ruleset on one shared board.</p>
+        <h3>Chess, rebuilt for an open world.</h3>
+        <p>Chess pieces come to life and fight across a living world. Taking chess out of its 8 by 8 box broke almost every rule, on purpose: pieces move in four directions because an open world has no single forward, every piece in the party acts each turn so fights stay dynamic, and the party caps at four so battles end before they wear out their welcome.</p>
         <div class="cta">
-          <a class="btn" href="viewer.html?doc=docs/chessworlds-ndd.pdf&amp;title=ChessWorlds">Read the design document</a>
+          <a class="btn" href="chessworlds/index.html">Open the case study</a>
           <a class="link" href="https://firststef.itch.io/chessworlds" target="_blank" rel="noopener">Play it</a>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 STREAMER UNTIL -->
-<section id="until">
-  <div class="wrap">
-    <div class="section-head"><span class="num">03</span><h2>Streamer UNTIL</h2></div>
-    <div class="feature">
-      <div class="ft-body">
-        <span class="kicker">Unity · March 2026 · shipped jam game</span>
-        <p class="ft-lead">One number is the health bar and the difficulty setting at the same time.</p>
-        <p>A horror game about a streamer exploring an abandoned building. Viewership keeps you alive, and at zero the stream ends. The same number scales how hard the monster hunts you, so the audience you build to survive is what gets you found. One value doing both jobs means every risk the player takes has a price and a payout on the same meter.</p>
-        <p>On a four person team I designed and built the audience simulation, the node tool the team authored content in, and the dare system that turns the environment into objectives.</p>
-        <div class="pill-row">
-          <span class="pill"><b>1</b> number, two jobs</span>
-          <span class="pill"><b>5</b> viewer traits</span>
-          <span class="pill"><b>15</b> node types</span>
-        </div>
-        <a class="btn" href="https://joostvb.itch.io/streamer-until" target="_blank" rel="noopener">Play it on itch.io</a>
-      </div>
-      <div class="ft-media">
-        <img src="assets/img/until/chatgraph-overview.png" alt="The node graph that drives the audience simulation, organised into framed zones">
-        <p class="ft-note">The graph that drives the audience. Each frame is a zone of the game.</p>
       </div>
     </div>
   </div>
