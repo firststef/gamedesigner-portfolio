@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsalvaged · firststef</title>
+<meta name="description" content="A design case study of Unsalvaged, a co-op salvage game in Godot: generated derelicts that are each a crime scene, ship systems where every lever has a side effect, and what four playtests changed.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><b>first</b>stef</a>
+    <nav class="nav">
+      <a href="../index.html#unsalvaged">Unsalvaged</a>
+      <a href="../index.html#space">Space game</a>
+      <a href="../index.html#until">Streamer UNTIL</a>
+      <a href="../index.html#chessworlds">ChessWorlds</a>
+      <a href="../games.html">Games</a>
+      <a href="../index.html">All work</a>
+    </nav>
+  </div>
+</div>
+
+<header class="case-hero wrap">
+  <span class="kicker">Design case study · co-op salvage game</span>
+  <h1>Unsalvaged.</h1>
+  <p class="lede">A co-op game for one to four players. You are a salvage crew hired by Nephthys Retrieval: you board dead ships drifting in space, find out what happened to their crew, and bring the cargo home. Every derelict is a puzzle box, a crime scene and a threat at once.</p>
+  <p class="team">Godot · solo · October to November 2026 · in development, not released yet</p>
+</header>
+
+<section style="padding-top:38px;">
+  <div class="wrap">
+    <figure class="video-figure">
+      <img src="../assets/img/unsalvaged/docked.jpg" alt="Unsalvaged: the crew's ship docked to a derelict, with the suit air, suit power and health bars on screen" style="width:100%;border-radius:5px;box-shadow:var(--shadow);">
+      <figcaption>Your ship docked to a derelict. The company's call plays as you arrive: what the client wants back, and what the ship's last signal said.</figcaption>
+    </figure>
+    <div class="facts">
+      <div class="fact"><b>1 to 4</b><span>players, co-op over a Steam lobby or solo</span></div>
+      <div class="fact"><b>1 seed</b><span>builds a ship: its rooms, damage, locks and story</span></div>
+      <div class="fact"><b>4</b><span>playtests, each one a new round of changes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 THE FANTASY -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">01</span><h2>Expert hands, expendable lives</h2></div>
+    <div class="prose">
+      <p class="lead-q">The players are experts with their tools and helpless in a fight.</p>
+      <p>I locked the fantasy before anything else. The crew are skilled contractors with a forensic duty, not soldiers and not survivors who rise above the threat. Nobody can hurt the thing that is still aboard. Tools only distract it, and the ship itself can trap it, slow it or drive it off for a while. Horror needs the threat to stay above the player, so the crew gets better at moving and at working the ship, never strong enough to win a fight.</p>
+      <p>The tone is tense friendslop. The threats are real and deadly, but physics mishaps, proximity voice and a teammate yanked into a wall by your grapple make failure funny. The references were Lethal Company for the loop and the humor, Alien: Isolation for being hunted, Species: Unknown for one random threat per ship, and Sunshine and Origin for reading a story from what was left behind.</p>
+      <p>The world comes from the narrative design I am writing for it: the company that profits from cheap labor on dangerous jobs, the derelicts, and the crew. <a class="link" href="https://firststef.github.io/narrative-portfolio/#worldbuilding" target="_blank" rel="noopener">See the world building</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 FROM THE PROTOTYPE -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>Answering the prototype's open questions</h2></div>
+    <div class="prose">
+      <p>Unsalvaged grew out of my <a class="link" href="../space/index.html">Unreal prototype</a>, where I re-pitched a traversal game around traps. That case study ended on four open questions, and this game is where I answered them.</p>
+      <ul>
+        <li><strong>The bait needs verbs.</strong> The crew now has a noisemaker, flares that hold the creature's attention, and the grapple, which makes it flinch when the hook hits it.</li>
+        <li><strong>The monster's senses.</strong> The alien hears noise at its real loudness, sees in a cone, notices you faster in the light and when you move fast, and loses you in the dark. In vacuum it hears nothing at all.</li>
+        <li><strong>The trap economy.</strong> Arming a trap now costs a side effect instead of a charge. Venting a room throws out the loose cargo and clues with the creature, and turning the power on wakes what sleeps there.</li>
+        <li><strong>Roles over the network.</strong> It is co-op from the first build, with one player hosting and the rest joining through Steam.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 SYSTEMS -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">03</span><h2>Every lever has a side effect</h2></div>
+    <div class="prose">
+      <p>An on and off module with one effect is shallow. Each section of a ship has a few dials, and each dial changes movement, threats, evidence and cargo at the same time:</p>
+    </div>
+    <table class="data-table">
+      <tr><th>Dial</th><th>Movement</th><th>Threats</th><th>Evidence and cargo</th></tr>
+      <tr><td>Power</td><td>Doors and lifts work; without it, hand cranks</td><td>Lights and cameras come back, so the dark stops hiding you</td><td>Terminals and logs need it</td></tr>
+      <tr><td>Gravity</td><td>Decides whether you walk, swing or float</td><td>A walking creature floats helpless when it changes under it</td><td>Heavy cargo weighs nothing but keeps its momentum</td></tr>
+      <tr><td>Air</td><td>Decompression throws people and objects</td><td>Vacuum carries no sound</td><td>Venting blows loose cargo and clues out of the breach</td></tr>
+      <tr><td>Heat</td><td>Ice is slippery and frozen doors need a heater</td><td>Cold slows a living threat</td><td>Frost keeps evidence, fire destroys it</td></tr>
+    </table>
+    <div class="prose">
+      <p>I kept one rule for every new tool or hazard: it has to work with at least two other families of mechanics, or it does not go in. Before adding a verb, check whether the grapple, a dial or a battery already does the job. That is why the grapple is the hero tool. It crosses gaps, pulls crates, yanks levers from range, tethers cargo and slings a teammate across a void. Suit air is both breath and thrust, so every fast burn shortens your time aboard. Batteries are a shared currency: they power a scan, your flashlight, or one single door, which is how you open the room you need without powering the whole section and waking what is in it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 THE STORY -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">04</span><h2>Every ship is a crime scene</h2></div>
+    <div class="prose">
+      <p>Each derelict is built from a seed, and so is its story. It might be an alien from an egg the crew brought aboard, pirates, a rogue ship AI, synths, a solar flare or a spy among the crew. The story picks the crew, places what happened to them room by room, and leaves the traces: bodies, notes, audio logs, console logs and what the scanner reads off a wound.</p>
+      <p>Three rules keep it fair to read:</p>
+      <ul>
+        <li><strong>Damage always has a reason.</strong> Every breach, fire or crushed corridor comes from something in the ship's story, and it leaves clues that show what happened.</li>
+        <li><strong>A threat never wrecks the ship on purpose.</strong> Damage comes from hazards, from what the crew did, or from outside, like a debris strike after everyone was dead.</li>
+        <li><strong>Some damage has nothing to do with the crisis,</strong> with clues that tell it apart. A good crew has to separate the two.</li>
+      </ul>
+      <p>After the mission each player writes an incident report in their own words. It is checked against the ship's hidden truth sheet: which key facts it states, which it misses and what it gets wrong. The company's reply opens with a plain verdict and talks only about what your report is worth to them. A good report raises the pay, and a wrong one costs you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PLAYTESTS -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">05</span><h2>What the playtests changed</h2></div>
+    <div class="prose">
+      <p class="lead-q">In the second playtest, players stepped aboard without knowing what had happened, what the mission was or what to bring back.</p>
+      <p>The briefing was there, at the top of the notes, and nobody read it. So I moved the mission into the world. Each scenario now brings its own item to recover, like the crew's research files on the alien, and the ship tells you where it is three times: in the company's call on arrival, in the crew's own records aboard, and as a mark on the map once you find one of them. Leaving without it fails the contract.</p>
+      <p>The threat moved too. A director now holds the creature back until the crew knows what to do, warns them before it comes out, and only then lets it hunt. The threat level is a choice: on the first level it waits for the crew to find the item's location and a sign of struggle, and on the third it is awake from the start and the players have to sneak around it. Other fixes from the same session gave the crew a shared map that fills in as they explore, and gave the audio logs voices made from their text.</p>
+      <p>The fourth playtest was about trust in the systems: gear lost in space, items dropped through walls, and a company reply that did not say clearly whether you passed, so now its first sentence does. Each became a fix with its own check before it went back into the game.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CO-OP -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">06</span><h2>Co-op from physical dependence</h2></div>
+    <div class="prose">
+      <p>There are no classes. Co-op comes from bodies on ropes and from split information. Solo play stays possible but costs more air, time and risk, so teamwork is an optimization rather than a lock. The ships are designed around a few repeatable patterns:</p>
+    </div>
+    <table class="data-table">
+      <tr><th>Pattern</th><th>Setup</th><th>Solo answer</th><th>Team answer</th></tr>
+      <tr><td>The gap</td><td>A void wider than the 20 m grapple, no handholds</td><td>Burn suit air to thrust across</td><td>An anchored teammate slings you across for free</td></tr>
+      <tr><td>Tug of war</td><td>Heavy cargo drifting with momentum</td><td>Too slow, or impossible</td><td>Two grapples pull while a teammate on mag boots stops it</td></tr>
+      <tr><td>Rescue</td><td>A teammate blown out by decompression</td><td>Thrusters, if there is air left</td><td>Grapple them back</td></tr>
+      <tr><td>Inside and outside</td><td>A hatch that needs hands on both sides</td><td>A long detour</td><td>One goes out on the hull, the other works the airlock</td></tr>
+    </table>
+    <div class="prose">
+      <p>The crew starts each contract with four kit items for everyone, drawn at random, and the analyzer is always one of them. Roles come from who holds what, and players hand items over mid-mission. A teammate who goes down has to be carried to the med bay before they bleed out, and the med bay only works with power and air, so saving them can light the corridors and wake the alien.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 STILLS -->
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="num">07</span><h2>From the game</h2></div>
+    <div class="shots">
+      <figure>
+        <img src="../assets/img/unsalvaged/heat-scanner.jpg" alt="The airlock of a derelict called the Valiant, with the heat scanner in hand">
+        <figcaption><b>Boarding.</b> The heat scanner picks up something warm nearby. It might be a survivor, and it might not.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/unsalvaged/survivor.jpg" alt="A survivor sitting in a dark room, lit only by the flashlight">
+        <figcaption><b>A survivor in the dark.</b> Some of the crew may still be alive, and a survivor who is not healed in time cannot make the trip to your ship.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/unsalvaged/carry.jpg" alt="A player carrying a teammate over the shoulder past the airlock">
+        <figcaption><b>Carrying someone out.</b> It takes both hands, so the one carrying cannot use a tool, and the rest of the crew has to cover them.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/unsalvaged/shuttle-bay.jpg" alt="A derelict's shuttle bay with a shuttle and a control console">
+        <figcaption><b>A shuttle bay.</b> Rooms come from a catalog, and the ship type decides which ones it gets: research vessels, freighters, military ships, colony ships and passenger liners.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/unsalvaged/title.jpg" alt="The Unsalvaged title screen with the threat level and test run options">
+        <figcaption><b>The title screen.</b> The threat level is picked here, and the test run options pick the ship, the seed and the scenario for a playtest.</figcaption>
+      </figure>
+    </div>
+    <div class="cta" style="margin-top:34px;">
+      <a class="btn" href="../index.html#unsalvaged">Back to the overview</a>
+      <a class="link" href="../space/index.html">Read the prototype case study</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  firststef, game designer and gameplay programmer.
+</footer>
+
+<script src="../assets/lightbox.js"></script>
+</body>
+</html>

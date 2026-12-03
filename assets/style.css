@@ -243,3 +243,9 @@ body.lb-open{overflow:hidden;}
 /* three phone screenshots side by side */
 .phone-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .phone-row img{width:100%;border-radius:4px;box-shadow:var(--shadow);}
+
+/* simple data tables in case studies */
+.data-table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:.95rem;}
+.data-table th,.data-table td{border-bottom:1px solid var(--hair);padding:9px 10px;text-align:left;vertical-align:top;color:var(--ink-2);}
+.data-table th{color:var(--ink);font-weight:600;}
+.data-table td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>firststef · game designer</title>
-<meta name="description" content="Game design portfolio of firststef. A co-op space game where the station is the weapon, a horror game whose chat is the quest giver, a chess tactics game rebuilt for an open world, and a casual chess puzzle game with its own reward loop.">
+<meta name="description" content="Game design portfolio of firststef. A co-op salvage game where every derelict is a crime scene, a co-op space game where the station is the weapon, a horror game whose chat is the quest giver, a chess tactics game rebuilt for an open world, and a casual chess puzzle game with its own reward loop.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -14,6 +14,7 @@
   <div class="wrap">
     <span class="brand"><b>first</b>stef</span>
     <nav class="nav">
+      <a href="#unsalvaged">Unsalvaged</a>
       <a href="#space">Space game</a>
       <a href="#until">Streamer UNTIL</a>
       <a href="#chessworlds">ChessWorlds</a>
@@ -30,22 +31,50 @@
 <header class="hero wrap">
   <span class="kicker">Game designer &amp; gameplay programmer</span>
   <h1>I look for interesting and <em>novel mechanics</em>, and bring fun to them.</h1>
-  <p class="lede">An idea only counts once it plays well. I pitch the core loop in writing, prototype the risky part, and tune it until the new thing feels like it always belonged. Four projects below show that process: a space game re-pitched around traps, a horror game whose chat is the quest giver, a chess game rebuilt for an open world, and a chess puzzle game you come back to every day.</p>
+  <p class="lede">An idea only counts once it plays well. I pitch the core loop in writing, prototype the risky part, and tune it until the new thing feels like it always belonged. Five projects below show that process: a co-op salvage game where every derelict is a crime scene, the space game prototype it grew out of, re-pitched around traps, a horror game whose chat is the quest giver, a chess game rebuilt for an open world, and a chess puzzle game you come back to every day.</p>
   <div class="cta">
     <a class="btn" href="games.html">All my games</a>
   </div>
 </header>
 
-<!-- 01 SPACE GAME -->
-<section id="space">
+<!-- 01 UNSALVAGED -->
+<section id="unsalvaged">
   <div class="wrap">
-    <div class="section-head"><span class="num">01</span><h2>Co-op space game</h2></div>
+    <div class="section-head"><span class="num">01</span><h2>Unsalvaged</h2></div>
     <div class="feature">
       <div class="ft-body">
-        <span class="kicker">Unreal Engine 5 · C++ · in prototype</span>
+        <span class="kicker">Godot · co-op · October to November 2026 · in development</span>
+        <p class="ft-lead">A co-op salvage game where every derelict is a puzzle box, a crime scene and a threat at once.</p>
+        <p>You are a salvage crew hired by Nephthys Retrieval. You board dead ships drifting in space, work out what happened to their crew from bodies, notes and logs, and get the cargo home before whatever is still aboard finds you. The crew are experts with their tools and helpless in a fight, so they bypass, trap or outrun the threat instead of killing it.</p>
+        <p>Every ship is built from a seed with its own rooms, damage, locks and story, and every piece of damage has a reason in that story. Each ship section has dials for power, gravity, air and heat, and every lever helps and hurts at once. After the mission each player writes an incident report, checked against the ship's hidden truth.</p>
+        <div class="pill-row">
+          <span class="pill"><b>1 to 4</b> players</span>
+          <span class="pill"><b>Every ship</b> generated with its own story</span>
+          <span class="pill"><b>No combat</b>, only the ship</span>
+          <span class="pill"><b>4</b> playtests</span>
+        </div>
+        <a class="btn" href="unsalvaged/index.html">Open the case study</a>
+      </div>
+      <div class="ft-media">
+        <img src="assets/img/unsalvaged/docked.jpg" alt="Unsalvaged: the crew's ship docked to a derelict">
+        <p class="ft-note">Your ship docked to a derelict, with the company's call coming in.</p>
+        <img src="assets/img/unsalvaged/survivor.jpg" alt="Unsalvaged: a survivor in a dark room, lit by the flashlight">
+        <p class="ft-note">A survivor in the dark. Some of the crew may still be alive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 SPACE GAME -->
+<section id="space">
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>Co-op space game</h2></div>
+    <div class="feature">
+      <div class="ft-body">
+        <span class="kicker">Unreal Engine 5 · C++ · 2025 prototype</span>
         <p class="ft-lead">Crewmates board a derelict station, and the station itself is the weapon.</p>
         <p>The project started as a repair and salvage pitch, and the first build was zero gravity flight with a grappling hook. It worked, and it was not enough: traversal was the whole game, and there was nothing on the station worth traversing toward. So I re-pitched the core loop around traps. One player baits the monster, another arms the room, and the station modules do the killing.</p>
-        <p>The clip shows the playable slice: a monster that chases on sight, a vacuum trap that ejects it the instant it steps in, and greybox corridors built to make the bait run tense. The case study walks through the full design process, from the three candidate loops to the pivot and the prototype rules.</p>
+        <p>The clip shows the playable slice: a monster that chases on sight, a vacuum trap that ejects it the instant it steps in, and greybox corridors built to make the bait run tense. The case study walks through the full design process, from the three candidate loops to the pivot and the prototype rules. Its open questions became the starting point for Unsalvaged.</p>
         <div class="pill-row">
           <span class="pill"><b>3</b> candidate core loops</span>
           <span class="pill"><b>Trap</b> centered loop, my pitch</span>
@@ -64,10 +93,10 @@
   </div>
 </section>
 
-<!-- 02 STREAMER UNTIL -->
+<!-- 03 STREAMER UNTIL -->
 <section id="until">
   <div class="wrap">
-    <div class="section-head"><span class="num">02</span><h2>Streamer UNTIL</h2></div>
+    <div class="section-head"><span class="num">03</span><h2>Streamer UNTIL</h2></div>
     <div class="feature">
       <div class="ft-body">
         <span class="kicker">Unity · March 2026 · shipped jam game, in development</span>
@@ -91,10 +120,10 @@
   </div>
 </section>
 
-<!-- 03 CHESSWORLDS -->
+<!-- 04 CHESSWORLDS -->
 <section id="chessworlds">
   <div class="wrap">
-    <div class="section-head"><span class="num">03</span><h2>ChessWorlds</h2></div>
+    <div class="section-head"><span class="num">04</span><h2>ChessWorlds</h2></div>
     <div class="split">
       <div class="media">
         <img src="assets/img/chessworlds-shot1.png" alt="Chess Worlds, the King and the narrator">
@@ -114,10 +143,10 @@
   </div>
 </section>
 
-<!-- 04 CHESSWORLDS: PUZZLES -->
+<!-- 05 CHESSWORLDS: PUZZLES -->
 <section id="puzzles">
   <div class="wrap">
-    <div class="section-head"><span class="num">04</span><h2>ChessWorlds: Puzzles</h2></div>
+    <div class="section-head"><span class="num">05</span><h2>ChessWorlds: Puzzles</h2></div>
     <div class="feature">
       <div class="ft-body">
         <span class="kicker">Godot · November 2026 · playable on itch.io</span>
@@ -145,10 +174,10 @@
   </div>
 </section>
 
-<!-- 05 HOW I DESIGN -->
+<!-- 06 HOW I DESIGN -->
 <section id="approach">
   <div class="wrap">
-    <div class="section-head"><span class="num">05</span><h2>How I design</h2></div>
+    <div class="section-head"><span class="num">06</span><h2>How I design</h2></div>
     <div class="grid cols-3">
 
       <article class="panel">
@@ -191,10 +220,10 @@
   </div>
 </section>
 
-<!-- 06 EXPERIENCE -->
+<!-- 07 EXPERIENCE -->
 <section id="experience">
   <div class="wrap">
-    <div class="section-head"><span class="num">06</span><h2>Experience</h2></div>
+    <div class="section-head"><span class="num">07</span><h2>Experience</h2></div>
     <div class="prose">
       <p><strong>AI Designer and Fullstack Engineer, a Romanian AI startup.</strong> Since October 2026 I design companion characters people want to keep talking to: their voice, their personality and what they remember about the user. I also set the purchase plans from retention data and talk with users about what would make the experience better.</p>
       <p><strong>Assassin's Creed Shadows, Ubisoft.</strong> I worked as an engineer on a shipped AAA production: a codebase shared by hundreds of people, Perforce for code and data, Jira for planning and tracking. That is where I learned what it takes for a design to survive contact with a real pipeline, and it is the standard I hold my own projects to.</p>
@@ -203,10 +232,10 @@
   </div>
 </section>
 
-<!-- 07 RÉSUMÉ -->
+<!-- 08 RÉSUMÉ -->
 <section id="resume">
   <div class="wrap">
-    <div class="section-head"><span class="num">07</span><h2>Résumé</h2></div>
+    <div class="section-head"><span class="num">08</span><h2>Résumé</h2></div>
     <div class="split">
       <div class="media resume-media">
         <a class="doc-thumb" href="viewer.html?doc=docs/resume.pdf&amp;title=R%C3%A9sum%C3%A9">
